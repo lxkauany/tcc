@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <title>detalhes: {{ refeicao.tipo }}</title>
+    <link rel="stylesheet" href="{% static 'detalhe/detalhe.css' %}">
+</head>
+<body>
+
+    <h1>{{ refeicao.tipo }}</h1>
+
+    <p><strong>observação:</strong> {{ refeicao.observacao|linebreaks }}</p>
+
+    <p><strong>paciente:</strong> {{ refeicao.paciente.nome }}</p>
+
+    <small>registrada em: {{ refeicao.data_criacao }}</small>
+
+    <hr>
+
+    <a href="{% url 'alterar_refeicao' refeicao.id %}" class="btn-alterar">Alterar Refeição</a>
+    <a href="{% url 'excluir_refeicao' refeicao.id %}" class="btn-excluir">Excluir Refeição</a>
+    <a href="{% url 'listar_refeicoes' %}" class="btn-voltar">Voltar para Lista</a>
+
+</body>
+</html>
+
+</body>
+</html>

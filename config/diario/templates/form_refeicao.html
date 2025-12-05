@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <title>{% if refeicao %}Alterar Refeição{% else %}Adicionar Refeição{% endif %}</title>
+    <link rel="stylesheet" href="{% static 'form/form.css' %}">
+</head>
+<body>
+    <h1>{% if refeicao %}Alterar Refeição{% else %}Adicionar Nova Refeição{% endif %}</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label for="tipo">Tipo:</label><br>
+        <input type="text" id="tipo" name="tipo" value="{{ refeicao.tipo|default:'' }}"><br><br>
+
+        <label for="observacao">Observação:</label><br>
+        <textarea id="observacao" name="observacao" rows="4" cols="50">{{ refeicao.observacao|default:'' }}</textarea><br><br>
+
+        <label for="paciente">Paciente:</label><br>
+        <select id="paciente" name="paciente">
+            {% for paciente in pacientes %}
+                <option value="{{ paciente.id }}">{{ paciente.nome }}</option>
+            {% endfor %}
+        </select><br><br>
+
+        <button type="submit">Salvar</button>
+    </form>
+
+    <a href="{% url 'listar_refeicoes' %}">Cancelar</a>
+</body>
+</html>
+

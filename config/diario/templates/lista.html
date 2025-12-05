@@ -1,0 +1,32 @@
+<!DOCTYPE html> 
+<html lang="pt-br"> 
+<head> 
+    {% load static %}
+    <meta charset="UTF-8"> 
+    <title>Minhas Refeições</title> 
+    <link rel="stylesheet" href="{% static 'lista/lista.css' %}">
+</head> 
+<body> 
+    <h1>Diário Alimentar</h1> 
+    <a href="{% url 'adicionar_refeicao' %}"><strong>+ Adicionar Nova Refeição</strong></a> 
+    <hr> 
+
+    {% for refeicao in minhas_refeicoes %} 
+        <div class="refeicao">
+            <h2>
+                <a href="{% url 'detalhe_refeicao' refeicao.id %}">
+                    {{ refeicao.periodo }} - {{ refeicao.data }}
+                </a>
+            </h2>
+
+            <p>Paciente: {{ refeicao.paciente.nome }}</p>
+            <p>Observações: {{ refeicao.observacoes }}</p>
+
+            <small>Registrada em: {{ refeicao.data }}</small>
+        </div> 
+
+    {% empty %} 
+        <p>Nenhuma refeição cadastrada ainda. Adicione algumas no <a href="/admin/">Admin</a>!</p> 
+    {% endfor %} 
+</body> 
+</html>

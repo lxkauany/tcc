@@ -1,0 +1,55 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #e9f7ec; /* verde bem clarinho */
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #2e7d32;
+}
+
+a {
+    text-decoration: none;
+}
+
+a strong {
+    display: inline-block;
+    background: #2e7d32;
+    color: white;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+a strong:hover {
+    background: #1b5e20;
+}
+
+.refeicao {
+    background: white;
+    border-left: 6px solid #2e7d32;
+    padding: 15px;
+    margin: 15px auto;
+    width: 80%;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.refeicao h2 a {
+    color: #2e7d32;
+    font-size: 22px;
+}
+
+.refeicao h2 a:hover {
+    text-decoration: underline;
+}
+
+.refeicao p {
+    margin: 6px 0;
+}
+
+small {
+    color: #555;
+}
+

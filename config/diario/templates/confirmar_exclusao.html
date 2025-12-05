@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <title>Confirmar Exclusão</title>
+    <link rel="stylesheet" href="{% static 'excluir/excluir.css' %}">
+</head>
+<body>
+
+    <h1>Tem certeza que deseja excluir a refeição "{{ refeicao.tipo }}"?</h1>
+    <p>Esta ação não pode ser desfeita.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">Sim, tenho certeza</button>
+        <a href="{% url 'detalhe_refeicao' refeicao.id %}">Cancelar</a>
+    </form>
+
+</body>
+</html>
